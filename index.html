@@ -1,1 +1,335 @@
-hhhhhh
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graduation Research Portfolio</title>
+    <!-- Google Fonts: モダンなサンセリフ体を使用 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variable: 配色の設定 */
+        :root {
+            --bg-color: #0a0a0c;
+            --card-bg: #16161a;
+            --accent-color: #3b82f6; /* クールなブルー */
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background Graphics: クールな演出のための装飾 */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.1em;
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Layout Containers */
+        section {
+            padding: 100px 10%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hero .highlight {
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-sub);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        /* Project Card Grid */
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::after {
+            content: "";
+            height: 1px;
+            flex-grow: 1;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-color);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .profile-img {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(45deg, #1e293b, #0f172a);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-sub);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* シンプルにするためスマホでは非表示 */
+            }
+            
+            section {
+                padding: 60px 5%;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <nav>
+        <div class="logo">PORTFOLIO.</div>
+        <div class="nav-links">
+            <a href="#projects">Research</a>
+            <a href="#about">About Me</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <p>2024 Graduation Project</p>
+            <h1>探索と創造の<br><span class="highlight">ポートフォリオ。</span></h1>
+            <p>
+                高校3年間の集大成。自分だけのテーマに向き合い、問いを立て、解決策を探った記録です。
+            </p>
+        </section>
+
+        <!-- Research Highlights -->
+        <section id="projects">
+            <h2 class="section-title">主要なプロジェクト</h2>
+            <div class="grid">
+                <!-- Project 1 -->
+                <div class="card">
+                    <span class="tag">研究テーマ</span>
+                    <h3>地域課題のデジタル解決</h3>
+                    <p>
+                        地元商店街の活性化を目指し、独自の案内アプリのプロトタイプを作成しました。ユーザーインタビューから見えた課題をUIデザインに落とし込んでいます。
+                    </p>
+                    <div class="card-footer">
+                        <span class="tag">Design</span>
+                        <span class="tag">HTML/CSS</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="card">
+                    <span class="tag">実験・調査</span>
+                    <h3>海洋プラスチックの現状</h3>
+                    <p>
+                        近隣の海岸で採取した砂をサンプルに、マイクロプラスチックの混入率を調査。統計データを用いて環境への影響を考察しました。
+                    </p>
+                    <div class="card-footer">
+                        <span class="tag">Science</span>
+                        <span class="tag">Data Analysis</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="card">
+                    <span class="tag">創作</span>
+                    <h3>短編アニメーション制作</h3>
+                    <p>
+                        「時間の流れ」をテーマにした1分間の2Dアニメーション。色彩心理学に基づいた背景設定にこだわり、独学で制作を完遂しました。
+                    </p>
+                    <div class="card-footer">
+                        <span class="tag">Art</span>
+                        <span class="tag">After Effects</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">私について</h2>
+            <div class="about-content">
+                <div class="profile-img">
+                    <span style="font-size: 4rem;">👤</span>
+                </div>
+                <div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">名前 / 〇〇 〇〇</h3>
+                    <p style="margin-bottom: 1.5rem;">
+                        〇〇県立〇〇高等学校 3年生。情報デザインと社会学に興味を持っています。「複雑なことをシンプルに伝える」ことを目標に日々活動しています。
+                    </p>
+                    <ul style="list-style: none; color: var(--text-sub);">
+                        <li style="margin-bottom: 0.5rem;">✔︎ 趣味：デジタルイラスト、読書</li>
+                        <li style="margin-bottom: 0.5rem;">✔︎ 特技：論理的な構成を考えること</li>
+                        <li style="margin-bottom: 0.5rem;">✔︎ 将来：UI/UXデザイナー志望</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Your Name. Produced for Graduation Research.</p>
+    </footer>
+
+    <script>
+        // スムーススクロールの実装
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
